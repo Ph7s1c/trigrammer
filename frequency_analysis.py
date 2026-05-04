@@ -64,26 +64,26 @@ print()
 print("Guessing a GCD of 6")
 print()
 
-first_characters = {}
-for i in range(len(code)):
-    char = code[i]
-    if i % 6 != 0:
-        continue
+def rel_frequency_breakdown(index): 
+    characters = {}
+    for i in range(len(code)):
+        char = code[i]
+        if i % 6 != index:
+            continue
 
-    if char in first_characters:
-        first_characters[char] += 1
-    else:
-        first_characters[char] = 1
+        if char in characters:
+            characters[char] += 1
+        else:
+            characters[char] = 1
 
-print("Frequencies of first characters:")
-first_characters_freqs = dict(sorted(first_characters.items(), key=lambda item: item[1], reverse=True)[:26])
-print(first_characters_freqs)
-print()
+    char_freqs = dict(sorted(characters.items(), key=lambda item: item[1], reverse=True)[:26])
+    total = sum(char_freqs.values(), 0.0)
+    char_rel_freqs = {k: v / total for k, v in char_freqs.items()}
+    return char_rel_freqs
 
 print("Relative Frequencies of first characters:")
-total = sum(first_characters_freqs.values(), 0.0)
-char_rel_freqs = {k: v / total for k, v in first_characters_freqs.items()}
-pretty_print(char_rel_freqs)
+first_characters = rel_frequency_breakdown(0)
+pretty_print(first_characters)
 print()
 
 
@@ -110,30 +110,35 @@ for i in range(len(code)):
     else:
         second_characters[char] = 1
 
-print("Frequencies of second characters:")
-print(dict(sorted(second_characters.items(), key=lambda item: item[1], reverse=True)[:26]))
-second_characters_freqs = dict(sorted(second_characters.items(), key=lambda item: item[1], reverse=True)[:26])
-print()
-
 print("Relative Frequencies of second characters:")
+second_characters_freqs = dict(sorted(second_characters.items(), key=lambda item: item[1], reverse=True)[:26])
 total = sum(second_characters_freqs.values(), 0.0)
 char_rel_freqs = {k: v / total for k, v in second_characters_freqs.items()}
 pretty_print(char_rel_freqs)
 print()
 
-print("Guessing even character shift of 9")
-print("Guessing odd character shift of -3 (or 23)")
-
 new_string = ""
 for i, char in enumerate(code):
-    if i % 2 == 0:
+    if i % 6 != 0:
         # Source: https://thepythoncode.com/article/implement-caesar-cipher-in-python
+        shift = 1
+        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
+    elif i % 6 != 1:
         shift = 9
         new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
-    else:
-        shift = 23
+    elif i % 6 != 2:
+        shift = 9
         new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
-        
+    elif i % 6 != 3:
+        shift = 9
+        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
+    elif i % 6 != 4:
+        shift = 9
+        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
+    elif i % 6 != 5:
+        shift = 9
+        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
+
 print(new_string)
 print()
 
