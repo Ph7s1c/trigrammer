@@ -3,8 +3,6 @@ from math import gcd
 with open('code.txt') as file:
     code = file.read()
 
-# print(code)
-
 chars = {}
 
 for char in code: 
