@@ -86,15 +86,17 @@ first_characters = rel_frequency_breakdown(0)
 pretty_print(first_characters)
 print()
 
+def compute_possible_shifts(rel_frequencies):
+    english_top_5 = ['e', 'a', 'o', 'i', 'u']
+    english_top_5_index = [ord(char) - ord('a') for char in english_top_5]
 
-english_top_5 = ['e', 'a', 'o', 'i', 'u']
-english_top_5_index = [ord(char) - ord('a') for char in english_top_5]
-top_5_first_chars = [item[0] for item in char_rel_freqs.items()][:5]
-top_5_first_chars_index = [ord(item[0]) - ord('a') for item in char_rel_freqs.items()][:5]
-# result = [(x - y) % 26 for x, y in zip(top_5_first_chars_index, english_top_5_index)]
-subtraction_matrix = [[(x - y) % 26 for y in english_top_5_index] for x in top_5_first_chars_index]   
+    top_5_first_chars_index = [ord(item[0]) - ord('a') for item in rel_frequencies.items()][:5]
+
+    subtraction_matrix = [[(x - y) % 26 for y in english_top_5_index] for x in top_5_first_chars_index]   
+    return subtraction_matrix
+
 print("Possible Shifts for the 1/6 character:")
-print(subtraction_matrix)
+print(compute_possible_shifts(first_characters))
 print("Guessing a Shift of 1.")
 print()
 
