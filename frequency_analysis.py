@@ -81,13 +81,8 @@ def rel_frequency_breakdown(index):
     char_rel_freqs = {k: v / total for k, v in char_freqs.items()}
     return char_rel_freqs
 
-print("Relative Frequencies of first characters:")
-first_characters = rel_frequency_breakdown(0)
-pretty_print(first_characters)
-print()
-
 def compute_possible_shifts(rel_frequencies):
-    english_top_5 = ['e', 'a', 'o', 'i', 'u']
+    english_top_5 = ['e', 't', 'a', 'o', 'i']
     english_top_5_index = [ord(char) - ord('a') for char in english_top_5]
 
     top_5_first_chars_index = [ord(item[0]) - ord('a') for item in rel_frequencies.items()][:5]
@@ -95,51 +90,51 @@ def compute_possible_shifts(rel_frequencies):
     subtraction_matrix = [[(x - y) % 26 for y in english_top_5_index] for x in top_5_first_chars_index]   
     return subtraction_matrix
 
-print("Possible Shifts for the 1/6 character:")
-print(compute_possible_shifts(first_characters))
-print("Guessing a Shift of 1.")
-print()
+def small_compute_possible_shifts(rel_frequencies):
+    english_top_3 = ['e', 't', 'a']
+    english_top_3_index = [ord(char) - ord('a') for char in english_top_3]
 
+    top_3_first_chars_index = [ord(item[0]) - ord('a') for item in rel_frequencies.items()][:3]
 
-second_characters = {}
-for i in range(len(code)):
-    char = code[i]
-    if i % 6 != 1:
-        continue
+    subtraction_matrix = [[(x - y) % 26 for y in english_top_3_index] for x in top_3_first_chars_index]   
+    return subtraction_matrix
 
-    if char in second_characters:
-        second_characters[char] += 1
-    else:
-        second_characters[char] = 1
+for i in range(6):
+    print(f"Relative Frequencies of {i+1}/6 characters:")
+    chars = rel_frequency_breakdown(i)
+    shift = 0
+    shifted_chars = {chr(((ord(k) - ord('a') - shift) % 26) + ord('a')): v for k, v in chars.items()}
+    pretty_print(shifted_chars)
+    print()
 
-print("Relative Frequencies of second characters:")
-second_characters_freqs = dict(sorted(second_characters.items(), key=lambda item: item[1], reverse=True)[:26])
-total = sum(second_characters_freqs.values(), 0.0)
-char_rel_freqs = {k: v / total for k, v in second_characters_freqs.items()}
-pretty_print(char_rel_freqs)
+    print(f"Possible Shifts for the {i+1}/6 character:")
+    print(small_compute_possible_shifts(shifted_chars))
+    print()
+
+print("Guessing shifts of 1, 2, 3, 5, 8, 13.")
 print()
 
 new_string = ""
 for i, char in enumerate(code):
-    if i % 6 != 0:
+    if i % 6 == 0:
         # Source: https://thepythoncode.com/article/implement-caesar-cipher-in-python
         shift = 1
-        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
-    elif i % 6 != 1:
-        shift = 9
-        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
-    elif i % 6 != 2:
-        shift = 9
-        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
-    elif i % 6 != 3:
-        shift = 9
-        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
-    elif i % 6 != 4:
-        shift = 9
-        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
-    elif i % 6 != 5:
-        shift = 9
-        new_string += chr(((ord(char) - ord('a') + shift) % 26) + ord('a'))
+        new_string += chr(((ord(char) - ord('a') - shift) % 26) + ord('a'))
+    elif i % 6 == 1:
+        shift = 2
+        new_string += chr(((ord(char) - ord('a') - shift) % 26) + ord('a'))
+    elif i % 6 == 2:
+        shift = 3
+        new_string += chr(((ord(char) - ord('a') - shift) % 26) + ord('a'))
+    elif i % 6 == 3:
+        shift = 5
+        new_string += chr(((ord(char) - ord('a') - shift) % 26) + ord('a'))
+    elif i % 6 == 4:
+        shift = 8
+        new_string += chr(((ord(char) - ord('a') - shift) % 26) + ord('a'))
+    elif i % 6 == 5:
+        shift = 13
+        new_string += chr(((ord(char) - ord('a') - shift) % 26) + ord('a'))
 
 print(new_string)
 print()
